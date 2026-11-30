@@ -214,9 +214,9 @@ mod tests {
                 &video.colour_framebuffer[..12],
                 &video.colour_framebuffer[COLOUR_WIDTH..COLOUR_WIDTH + 12]
             );
-            for x in 0..7 {
+            for (x, &pixel) in video.framebuffer[..7].iter().enumerate() {
                 assert_eq!(
-                    video.framebuffer[x],
+                    pixel,
                     if code & (1 << x) != 0 {
                         0xffffffff
                     } else {

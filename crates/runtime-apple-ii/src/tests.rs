@@ -368,3 +368,31 @@ fn original_rom_types_basic_through_the_shared_executor() {
             .any(|r| r.trim() == "42")
     );
 }
+
+#[test]
+fn firmware_is_found_by_name_in_a_directory_and_pins_replace_one_image() {
+    use emu198x_shell::{FirmwareOverrides, build_variant, resolve_firmware};
+    let dir =
+        std::env::temp_dir().join(format!("emu198x-apple-ii-firmware-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("directory");
+    let model = profiles::Model::default();
+    let mut firmware = FirmwareOverrides {
+        dir: Some(dir.clone()),
+        ..FirmwareOverrides::none()
+    };
+    assert!(build_variant::<AppleIIRuntime>(model, &firmware).is_err());
+
+    std::fs::write(dir.join("original-e000.rom"), [0; 8192]).expect("ROM");
+    std::fs::write(dir.join("characters-64.bin"), [0; 512]).expect("characters");
+    build_variant::<AppleIIRuntime>(model, &firmware).expect("boots without a Disk II");
+
+    // The pinned ROM is used, not the good one in the directory.
+    let short = dir.join("short.rom");
+    std::fs::write(&short, [0; 16]).expect("short ROM");
+    firmware.pin(profiles::FIRMWARE[0], &short);
+    let paths = resolve_firmware::<AppleIIRuntime>(model, &firmware).expect("paths");
+    assert_eq!(paths[0], (profiles::FIRMWARE[0], short));
+    assert!(build_variant::<AppleIIRuntime>(model, &firmware).is_err());
+
+    std::fs::remove_dir_all(dir).expect("clean up");
+}

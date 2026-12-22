@@ -6,8 +6,9 @@ use crate::{
 use emu198x_apple_disk_ii::DiskII;
 use emu198x_machine_apple_ii_rev0_ntsc::{AppleII, COLOUR_WIDTH, HEIGHT};
 use emu198x_shell::{
-    AudioPacket, CapabilitySet, FirmwareSet, FramePacket, HostIo, MachineCore, MachineError,
-    MachineProfile, MachineTime, MediaSet, PixelFormat, ResetKind, RunResult, StopReason,
+    AudioPacket, CapabilitySet, FamilyRuntime, FirmwareSet, FirmwareSource, FramePacket, HostIo,
+    MachineCore, MachineError, MachineProfile, MachineTime, MediaSet, PixelFormat, ResetKind,
+    RomConvention, RunResult, StopReason,
 };
 use format198x_apple_ii_woz::Woz;
 /// One concrete original-board session. Firmware/media bytes are caller supplied.
@@ -225,5 +226,35 @@ impl MachineCore for AppleIIRuntime {
     }
     fn keyboard_target(&self) -> Option<&dyn emu198x_shell::KeyboardTarget> {
         Some(&KEYBOARD)
+    }
+}
+impl FamilyRuntime for AppleIIRuntime {
+    type Model = profiles::Model;
+    fn variant_ids() -> &'static [&'static str] {
+        profiles::Model::VARIANT_IDS
+    }
+    fn model_from_id(id: &str) -> Option<Self::Model> {
+        profiles::Model::from_variant_id(id)
+    }
+    fn variant_id(model: Self::Model) -> &'static str {
+        model.variant_id()
+    }
+    fn profile_for(_model: Self::Model) -> MachineProfile {
+        profiles::profile()
+    }
+    fn rom_convention() -> RomConvention {
+        profiles::rom_convention()
+    }
+    fn firmware_sources(_model: Self::Model) -> Vec<FirmwareSource> {
+        profiles::firmware_sources()
+    }
+    fn from_firmware(
+        _model: Self::Model,
+        firmware: &FirmwareSet<'_>,
+    ) -> Result<Self, MachineError> {
+        Self::from_firmware(firmware)
+    }
+    fn native_frame_ticks(&self) -> u64 {
+        profiles::FRAME_TICKS
     }
 }

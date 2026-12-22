@@ -66,6 +66,10 @@ bytes: 64 characters × 8 rows, character index `screen_code & 63`, bit 6 at
 the left, bit 0 at the right, 1 for ink. This is a normalized bitmap input,
 not an assertion about physical ROM pin/address layout. No ROM is embedded.
 
+The runtime looks for its firmware by name in `~/.emu198x/roms/apple-ii`, or the
+directory `EMU198X_APPLE_II_ROM_DIR` names: `original-e000.rom`,
+`characters-64.bin`, and optionally `disk-ii-p5.bin` with `disk-ii-p6.bin`.
+
 Run an interactive headless console:
 
 ```sh

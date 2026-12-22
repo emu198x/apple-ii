@@ -211,7 +211,7 @@ dependencies = [
 
 [[package]]
 name = "emu198x-runtime-apple-ii"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "emu198x-apple-disk-ii",
  "emu198x-machine-apple-ii-rev0-ntsc",

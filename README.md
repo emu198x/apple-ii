@@ -70,6 +70,10 @@ The runtime looks for its firmware by name in `~/.emu198x/roms/apple-ii`, or the
 directory `EMU198X_APPLE_II_ROM_DIR` names: `original-e000.rom`,
 `characters-64.bin`, and optionally `disk-ii-p5.bin` with `disk-ii-p6.bin`.
 
+The runtime recognises the ROMs in MAME's `apple2` and `diskiing` sets by
+checksum, so it finds them in the ROM directory as zips or loose files under any
+name. The character ROM has no good published dump, so it needs its own name.
+
 Run an interactive headless console:
 
 ```sh

@@ -248,6 +248,9 @@ impl FamilyRuntime for AppleIIRuntime {
     fn firmware_sources(_model: Self::Model) -> Vec<FirmwareSource> {
         profiles::firmware_sources()
     }
+    fn known_firmware(model: Self::Model) -> &'static [emu198x_shell::KnownFirmware] {
+        crate::known_firmware::known_firmware(model)
+    }
     fn from_firmware(
         _model: Self::Model,
         firmware: &FirmwareSet<'_>,

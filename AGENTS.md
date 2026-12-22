@@ -1,7 +1,7 @@
 # Apple II family
 
 Read the umbrella PRINCIPLES.md first. This repository follows the flagship's
-RULES.md and knowledge/decisions/, especially cpu-bus-interface.md,
+RULES.md and decisions/, especially cpu-bus-interface.md,
 each-machine-has-its-own-machine-crate.md and workspace-shape.md. Current plans
 live in docs/plans/; consult 2026-11-04-revision-zero-graphics.md alongside the
 foundation plan. The Disk II milestone and qualification live in
